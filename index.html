@@ -114,6 +114,10 @@ details li{margin-bottom:6px}
 .timeline time{font:500 13px var(--f-m);color:var(--a1)}
 .timeline h3{font-size:1.05rem}
 .contact{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.contact-links{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.contact-email-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn.download{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--a1),var(--a2));color:var(--accent-ink);border:0;box-shadow:0 8px 22px -12px var(--a2)}
+.btn.download svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .mono{font:400 15px var(--f-m);background:var(--surface);border:1px solid var(--line);padding:9px 14px;border-radius:12px;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
@@ -164,7 +168,6 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
 const CONTENT = {
   email: "alfarizimazhar418@gmail.com",
   photo: "profil.jpeg",
-  CV: "cv-azhar.pdf",
   shots: [
     {src:"proyek3.png",id:"Gambar 1. Crimping kabel LAN",en:"Figure 1. LAN cable crimping"},
     {src:"proyek1.png",id:"Gambar 2. Proses penyambungan fusion splicing",en:"Figure 2. Fusion splicing process"},
@@ -182,7 +185,7 @@ const CONTENT = {
       projects:"Proyek Unggulan",projectsSub:"Solusi nyata untuk infrastruktur jaringan yang lebih baik. Format: Masalah, Pekerjaan saya, Hasil.",
       journey:"Perjalanan",journeySub:"Pengalaman, sertifikat, organisasi, dan pendidikan.",
       contact:"Mari Terhubung",contactSub:"Mari terhubung untuk peluang kerja dan kolaborasi.",
-      copy:"Salin email",copied:"Tersalin",dl:"Unduh CV",open:"Detail proyek",problem:"Masalah",work:"Pekerjaan saya",result:"Hasil",
+      copy:"Salin email",copied:"Tersalin",downloadCV:"Unduh CV",open:"Detail proyek",problem:"Masalah",work:"Pekerjaan saya",result:"Hasil",
       note:"Target Karier",noteText:"Network Engineer / IT Support. Dokumentasi yang jelas dan ketepatan teknis adalah kunci menjaga jaringan tetap stabil.",
       foot:"Portofolio Digital Teknik Komputer dan Jaringan."},
     term:["whoami","junior-network-engineer • it-support","ping peluang-kerja","reply: waktu=siap","cat nilai.txt","teliti • cepat-beradaptasi • efisien"],
@@ -224,7 +227,7 @@ const CONTENT = {
       projects:"Featured Projects",projectsSub:"Real solutions for better network infrastructure. Format: Challenge, What I did, Result.",
       journey:"Journey",journeySub:"Experience, certificate, organization, and education.",
       contact:"Let’s Connect",contactSub:"Let’s connect for job opportunities and collaboration.",
-      copy:"Copy email",copied:"Copied",dl:"Download CV",open:"Project details",problem:"Challenge",work:"What I did",result:"Result",
+      copy:"Copy email",copied:"Copied",downloadCV:"Download CV",open:"Project details",problem:"Challenge",work:"What I did",result:"Result",
       note:"Career Goal",noteText:"Network Engineer / IT Support. Clear documentation and technical accuracy are the key to keeping a network stable.",
       foot:"Digital Portfolio, Computer and Network Engineering."},
     term:["whoami","junior-network-engineer • it-support","ping job-opportunities","reply: time=ready","cat values.txt","careful • adaptable • efficient"],
@@ -273,7 +276,7 @@ function render(){
   $("h-eyebrow").textContent="// "+U.eyebrow;
   $("h-title").innerHTML=esc(U.title).replace(/(Junior Network Engineer|IT Support)/g,'<span class="grad">$1</span>');
   $("h-lead").textContent=U.lead;
-  $("h-cta1").textContent=U.cta1;$("h-cta2").textContent=U.cta2;$("h-cta2").setAttribute("href","mailto:"+CONTENT.CV);
+  $("h-cta1").textContent=U.cta1;$("h-cta2").textContent=U.cta2;$("h-cta2").setAttribute("href","mailto:"+CONTENT.email);
   $("stats").innerHTML=CONTENT.stats.map(s=>'<div><strong class="grad">'+esc(s.n)+"</strong><span>"+esc(s[lang])+"</span></div>").join("");
   const t=L.term,P='<span class="p">azhar@tkj:~$</span> ';
   $("term").innerHTML=P+esc(t[0])+"\n<span class='d'>"+esc(t[1])+"</span>\n"+P+esc(t[2])+"\n<span class='d'>"+esc(t[3])+"</span>\n"+P+esc(t[4])+"\n<span class='d'>"+esc(t[5])+"</span>\n"+P+'<span class="cursor"></span>';
@@ -291,7 +294,10 @@ function render(){
   $("j-title").textContent=U.journey;$("j-sub").textContent=U.journeySub;
   $("timeline").innerHTML=L.journey.map(j=>"<li><time>"+esc(j.when)+"</time><h3>"+esc(j.t)+"</h3><p>"+esc(j.p)+"</p></li>").join("");
   $("c-title").textContent=U.contact;$("c-sub").textContent=U.contactSub;
-  $("contact-links").innerHTML='<span class="mono">'+esc(CONTENT.email)+'</span><button class="pill" id="copyBtn" type="button">'+esc(U.copy)+'</button><div style="flex-basis:100%;height:0"></div><a class="btn primary" href="'+esc(CONTENT.cv)+'" download>'+esc(U.dl)+'</a>';
+  $("contact-links").innerHTML='<div class="contact-email-row"><span class="mono">'+esc(CONTENT.email)+'</span><button class="pill" id="copyBtn" type="button">'+esc(U.copy)+'</button></div>'+
+     '<a class="btn download" href="cv-azhar.pdf" download="cv-azhar.pdf" aria-label="'+esc(U.downloadCV)+'">'+
+     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>'+
+     '<span>'+esc(U.downloadCV)+'</span></a>';
   $("contact-note").innerHTML="<h3>"+esc(U.note)+"</h3><p>"+esc(U.noteText)+"</p>";
   $("foot").textContent="© 2026 Mochammad Azhar Al Farizi. "+U.foot;
   $("copyBtn").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(CONTENT.email);$("copyBtn").textContent=U.copied}catch(e){$("copyBtn").textContent=CONTENT.email}});
