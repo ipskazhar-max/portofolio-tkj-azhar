@@ -164,7 +164,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
 const CONTENT = {
   email: "alfarizimazhar418@gmail.com",
   photo: "profil.jpeg",
-  cvFile: "cv-azhar.pdf",
+  CV: "cv-azhar.pdf",
   shots: [
     {src:"proyek3.png",id:"Gambar 1. Crimping kabel LAN",en:"Figure 1. LAN cable crimping"},
     {src:"proyek1.png",id:"Gambar 2. Proses penyambungan fusion splicing",en:"Figure 2. Fusion splicing process"},
@@ -273,7 +273,7 @@ function render(){
   $("h-eyebrow").textContent="// "+U.eyebrow;
   $("h-title").innerHTML=esc(U.title).replace(/(Junior Network Engineer|IT Support)/g,'<span class="grad">$1</span>');
   $("h-lead").textContent=U.lead;
-  $("h-cta1").textContent=U.cta1;$("h-cta2").textContent=U.cta2;$("h-cta2").setAttribute("href","mailto:"+CONTENT.cvFile);
+  $("h-cta1").textContent=U.cta1;$("h-cta2").textContent=U.cta2;$("h-cta2").setAttribute("href","mailto:"+CONTENT.CV);
   $("stats").innerHTML=CONTENT.stats.map(s=>'<div><strong class="grad">'+esc(s.n)+"</strong><span>"+esc(s[lang])+"</span></div>").join("");
   const t=L.term,P='<span class="p">azhar@tkj:~$</span> ';
   $("term").innerHTML=P+esc(t[0])+"\n<span class='d'>"+esc(t[1])+"</span>\n"+P+esc(t[2])+"\n<span class='d'>"+esc(t[3])+"</span>\n"+P+esc(t[4])+"\n<span class='d'>"+esc(t[5])+"</span>\n"+P+'<span class="cursor"></span>';
